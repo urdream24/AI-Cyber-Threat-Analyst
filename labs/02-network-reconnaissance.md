@@ -2,7 +2,7 @@
 
 ## 1. Objective
 
-Perform a controlled, initial service-discovery assessment of the authorised Windows 11 lab client from Kali Linux, then interpret and document the observed results.
+Perform a controlled initial TCP port and service-discovery assessment of the authorised Windows 11 lab client from Kali Linux, then interpret and document the observed results.
 
 ## 2. Scope
 
@@ -18,26 +18,29 @@ Perform a controlled, initial service-discovery assessment of the authorised Win
 - [x] Host-only network configured by the lab owner.
 - [x] Kali-to-Windows ICMP connectivity confirmed.
 - [x] Nmap version 7.98 verified on Kali.
-- [ ] Confirm the target address from the current lab inventory before scanning.
+- [x] Target address recorded in the lab inventory.
 
-## 4. Initial service discovery
+## 4. Initial TCP port and service discovery
 
-Run from Kali, replacing the placeholder with the Windows 11 lab client's verified IP address:
+Run from Kali against the Windows 11 lab client's verified address:
 
 ```bash
-nmap -sV -T3 <WINDOWS_LAB_IP>
+sudo nmap -sS -sV -T3 <WINDOWS_LAB_IP> -oN lab02-scan.txt
 ```
 
 Option meanings:
-- `-sV`: probe detected open ports to identify the services and, where possible, their versions.
-- `-T3`: use Nmap's normal timing profile.
-- `<WINDOWS_LAB_IP>`: scan only the authorised Windows 11 lab client.
+- `sudo`: runs Nmap with the privileges required for a TCP SYN scan.
+- `-sS`: performs a TCP SYN scan to determine the state of TCP ports.
+- `-sV`: probes discovered open ports to identify services and, where possible, their versions.
+- `-T3`: uses Nmap's normal timing template.
+- `<WINDOWS_LAB_IP>`: the authorised Windows 11 lab client only.
+- `-oN lab02-scan.txt`: saves the scan output in normal text format to a local file.
 
-This is an initial scan of Nmap's default set of commonly used ports; it is not a complete assessment of every TCP port.
+By default, Nmap checks its 1,000 most common TCP ports. This command is not a scan of every TCP port.
 
 ## 5. Results
 
-Pending execution. Record the exact command, scan date, host state, open ports, detected services, and relevant version information here. Do not invent or infer results.
+Pending execution. Record the scan date, host state, open ports, detected services, and relevant version information here. Do not invent or infer results.
 
 ## 6. Analysis
 
@@ -59,4 +62,4 @@ Keep the original output locally. Before publishing evidence in this public repo
 - [ ] Findings and limitations documented.
 - [ ] Sanitised evidence added, if appropriate.
 
-**Status:** Prepared; scan results pending.
+**Status:** Prerequisites complete; scan results pending.
