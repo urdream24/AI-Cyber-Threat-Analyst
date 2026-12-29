@@ -52,12 +52,20 @@ ip route
 
 À compléter avec la sortie observée afin de confirmer le réseau directement connecté et la présence éventuelle d'une route par défaut.
 
+### Vérifier la connectivité vers le client Windows
+
+```bash
+ping -c 4 <CLIENT_IP>
+```
+
+Résultat rapporté : ping réussi depuis Kali Linux vers Windows 11. La connectivité ICMP entre les deux machines est donc confirmée.
+
 ## 5. Vérifications restantes
 
 - [ ] Confirmer dans VMware que l'adaptateur de Kali est relié au réseau Host-only prévu.
 - [ ] Confirmer que l'adaptateur de Windows 11 utilise le même réseau virtuel.
 - [ ] Relever le masque et le nom de machine Windows 11.
-- [ ] Vérifier la connectivité entre les deux machines avec un ping ciblé.
+- [x] Vérifier la connectivité de Kali vers Windows 11 avec un ping ciblé.
 - [ ] Vérifier que le réseau Host-only n'expose pas le laboratoire au réseau physique.
 - [ ] Conserver les sorties de commandes comme preuves, après suppression des informations sensibles.
 
@@ -65,4 +73,4 @@ ip route
 
 Cette étape sera considérée comme terminée lorsque le mode Host-only, le sous-réseau, les adresses des deux machines et leur connectivité auront été vérifiés et documentés.
 
-**Statut :** inventaire initial relevé — validation de l'isolation et de la connectivité à compléter.
+**Statut :** connectivité Kali → Windows confirmée ; isolation VMware et paramètres réseau à valider.
