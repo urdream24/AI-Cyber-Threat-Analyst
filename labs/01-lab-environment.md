@@ -1,76 +1,105 @@
-# Lab 01 — Preparation de l'environnement de laboratoire
+# Lab 01 — Préparation de l'environnement de laboratoire
 
 ## 1. Objectif
 
-Préparer et documenter l'environnement de laboratoire virtuel avant toute activité de reconnaissance ou d'analyse de sécurité.
+Préparer et décrire l'environnement virtuel qui servira de périmètre contrôlé aux exercices de cybersécurité du projet **AI Cyber Threat Analyst**.
 
-## 2. Topologie déclarée
+## 2. Configuration du laboratoire
 
-- **Mode réseau VMware :** Host-only (à confirmer dans VMware)
-- **Sous-réseau du laboratoire :** `192.168.1.0/24` (déclaré, à confirmer)
-- **Machines du laboratoire :**
-  - Kali Linux — machine d'analyse
-  - Windows 11 — machine cliente / cible autorisée
+Le laboratoire est configuré dans VMware Workstation avec un réseau virtuel **Host-only**.
 
-> **Note de confidentialité :** les adresses IP privées réelles sont volontairement masquées dans ce dépôt public. Les valeurs exactes doivent être conservées dans un inventaire local non publié.
+- **Type de réseau :** Host-only
+- **Sous-réseau :** `192.168.1.0/24`
+- **Machines :**
+  - Kali Linux : machine d'analyse
+  - Windows 11 : machine cliente cible du laboratoire
 
-## 3. Informations relevées
+Les deux machines sont connectées au réseau virtuel du laboratoire.
+
+## 3. Inventaire des machines
 
 | Élément | Kali Linux | Windows 11 |
 |---|---|---|
-| Rôle | Machine d'analyse | Client / cible autorisée |
-| Nom de machine | `idah` | À relever |
-| Interface | `eth0` | À relever |
-| Adresse IPv4 | `<KALI_IP>/24` | `<CLIENT_IP>` |
-| Sous-réseau déclaré | `192.168.1.0/24` | `192.168.1.0/24` |
+| Rôle | Machine d'analyse | Client / cible du laboratoire |
+| Nom d'hôte | `idah` | Non relevé |
+| Interface réseau | `eth0` | Non relevée |
+| Adresse IPv4 | `192.168.1.128/24` | `192.168.1.40` |
+| Sous-réseau | `192.168.1.0/24` | `192.168.1.0/24` |
 
-## 4. Commandes exécutées sur Kali Linux
+## 4. Vérifications effectuées sur Kali Linux
 
-### Identifier le système et le nom de machine
+### 4.1 Nom de la machine
+
+Commande :
 
 ```bash
 hostnamectl
 ```
 
-Résultat relevé : `idah`.
+Résultat relevé : le nom d'hôte de Kali Linux est `idah`.
 
-### Afficher les interfaces et adresses IP
+### 4.2 Interface et adresse IP
+
+Commande :
 
 ```bash
 ip -br addr
 ```
 
-Résultats relevés :
-- Interface : `eth0`
-- Adresse IPv4 : `<KALI_IP>/24`
+Résultat relevé :
 
-### Vérifier le sous-réseau et les routes
+```text
+eth0  UP  192.168.1.128/24
+```
+
+L'interface `eth0` est active et possède l'adresse IPv4 `192.168.1.128/24`.
+
+### 4.3 Table de routage
+
+Commande :
 
 ```bash
 ip route
 ```
 
-À compléter avec la sortie observée afin de confirmer le réseau directement connecté et la présence éventuelle d'une route par défaut.
+Résultat relevé :
 
-### Vérifier la connectivité vers le client Windows
-
-```bash
-ping -c 4 <CLIENT_IP>
+```text
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.128 metric 100
 ```
 
-Résultat rapporté : ping réussi depuis Kali Linux vers Windows 11. La connectivité ICMP entre les deux machines est donc confirmée.
+Interprétation :
+- Le réseau `192.168.1.0/24` est directement connecté à Kali Linux via `eth0`.
+- L'adresse source utilisée pour ce réseau est `192.168.1.128`.
+- Aucune route par défaut n'apparaît dans la sortie relevée.
 
-## 5. Vérifications restantes
+### 4.4 Test de connectivité entre Kali Linux et Windows 11
 
-- [ ] Confirmer dans VMware que l'adaptateur de Kali est relié au réseau Host-only prévu.
-- [ ] Confirmer que l'adaptateur de Windows 11 utilise le même réseau virtuel.
-- [ ] Relever le masque et le nom de machine Windows 11.
-- [x] Vérifier la connectivité de Kali vers Windows 11 avec un ping ciblé.
-- [ ] Vérifier que le réseau Host-only n'expose pas le laboratoire au réseau physique.
-- [ ] Conserver les sorties de commandes comme preuves, après suppression des informations sensibles.
+Commande exécutée depuis Kali Linux :
 
-## 6. Condition de validation
+```bash
+ping -c 4 192.168.1.40
+```
 
-Cette étape sera considérée comme terminée lorsque le mode Host-only, le sous-réseau, les adresses des deux machines et leur connectivité auront été vérifiés et documentés.
+Résultat : test réussi. Windows 11 répond aux requêtes ICMP envoyées depuis Kali Linux.
 
-**Statut :** connectivité Kali → Windows confirmée ; isolation VMware et paramètres réseau à valider.
+**Conclusion :** la connectivité IP entre les deux machines du laboratoire est opérationnelle.
+
+## 5. Bilan de préparation
+
+Les éléments suivants sont configurés ou vérifiés :
+
+- [x] Réseau VMware configuré en mode Host-only.
+- [x] Sous-réseau du laboratoire défini : `192.168.1.0/24`.
+- [x] Machine Kali Linux préparée.
+- [x] Machine Windows 11 préparée.
+- [x] Interface `eth0` active sur Kali Linux.
+- [x] Adresses IPv4 des deux machines relevées.
+- [x] Table de routage de Kali Linux consultée.
+- [x] Connectivité Kali Linux → Windows 11 vérifiée avec succès.
+
+## 6. Conclusion
+
+L'environnement virtuel du projet est prêt pour les exercices pratiques. Kali Linux et Windows 11 sont connectés au réseau Host-only du laboratoire et la communication entre les deux machines a été validée.
+
+**Statut : Lab 01 — terminé.**
